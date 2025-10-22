@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">MenuApp</string>
+    <string name="app_title">Daftar Menu</string>
+    <string name="category_all">Semua</string>
+    <string name="category_food">Makanan</string>
+    <string name="category_drink">Minuman</string>
+</resources>
