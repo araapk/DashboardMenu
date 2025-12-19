@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -87,8 +88,19 @@
                     android:backgroundTint="@color/primaryBrown"
                     android:textColor="@android:color/white"
                     android:onClick="showSpecialMenu"/>
+
             </LinearLayout>
         </HorizontalScrollView>
+
+        <!-- Tombol Lihat Keranjang (letakkan di luar scroll horizontal agar aman) -->
+        <Button
+            android:id="@+id/btnCart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lihat Keranjang"
+            android:backgroundTint="@color/primaryBrown"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="16dp"/>
 
         <!-- Container untuk daftar menu -->
         <LinearLayout

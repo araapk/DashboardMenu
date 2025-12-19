@@ -13,7 +13,7 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     private LinearLayout menuContainer;
-    private Button btnAll, btnFood, btnDrink;
+    private Button btnAll, btnFood, btnDrink, btnCart;
     private ArrayList<Menu> menuList;
 
     @Override
@@ -26,88 +26,46 @@ public class MainActivity extends AppCompatActivity {
         btnAll = findViewById(R.id.btnAll);
         btnFood = findViewById(R.id.btnFood);
         btnDrink = findViewById(R.id.btnDrink);
+        btnCart = findViewById(R.id.btnCart);
 
-        // Inisialisasi data menu
+        // Inisialisasi data
         initMenuData();
 
-        // Default tampil semua menu
+        // Tampilkan semua menu
         showAllMenu();
 
-        // setOnClickListener → trigger function
-        btnAll.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showAllMenu();
-            }
-        });
+        // Tombol kategori
+        btnAll.setOnClickListener(v -> showAllMenu());
+        btnFood.setOnClickListener(v -> showFoodMenu());
+        btnDrink.setOnClickListener(v -> showDrinkMenu());
 
-        btnFood.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showFoodMenu();
-            }
-        });
-
-        btnDrink.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showDrinkMenu();
-            }
+        // Tombol cart
+        btnCart.setOnClickListener(v -> {
+            Intent i = new Intent(MainActivity.this, CartActivity.class);
+            startActivity(i);
         });
     }
 
     private void initMenuData() {
         menuList = new ArrayList<>();
 
-        // Data Makanan
-        menuList.add(new Menu(
-                R.drawable.nasigoreng,
-                "Nasi Goreng",
-                "Nasi goreng dengan bumbu rempah pilihan, dilengkapi telur mata sapi, acar, dan kerupuk. Cita rasa gurih dan sedikit pedas yang menggugah selera.",
-                "Rp 20.000",
-                "food"
-        ));
+        menuList.add(new Menu(R.drawable.nasigoreng, "Nasi Goreng",
+                "Nasi goreng rempah.", "Rp 20.000", "food"));
 
-        menuList.add(new Menu(
-                R.drawable.nasigoreng,
-                "Nasi Goreng Spesial",
-                "Nasi goreng istimewa dengan topping ayam suwir, sosis, bakso, telur mata sapi, dan kerupuk. Porsi lebih besar dan rasa lebih kaya.",
-                "Rp 28.000",
-                "food"
-        ));
+        menuList.add(new Menu(R.drawable.nasigoreng, "Nasi Goreng Spesial",
+                "Nasi goreng topping lengkap.", "Rp 28.000", "food"));
 
-        menuList.add(new Menu(
-                R.drawable.mieayam,
-                "Mie Ayam",
-                "Mie kuning kenyal dengan topping ayam cincang berbumbu khas, sayuran segar, dan kuah kaldu ayam yang gurih. Disajikan dengan pangsit goreng.",
-                "Rp 18.000",
-                "food"
-        ));
+        menuList.add(new Menu(R.drawable.mieayam, "Mie Ayam",
+                "Mie ayam gurih.", "Rp 18.000", "food"));
 
-        menuList.add(new Menu(
-                R.drawable.mieayam,
-                "Mie Ayam Spesial",
-                "Mie ayam dengan porsi jumbo, topping ayam lebih banyak, bakso, pangsit rebus dan goreng, serta kuah kaldu yang lebih kental dan gurih.",
-                "Rp 25.000",
-                "food"
-        ));
+        menuList.add(new Menu(R.drawable.mieayam, "Mie Ayam Spesial",
+                "Porsi jumbo.", "Rp 25.000", "food"));
 
-        // Data Minuman
-        menuList.add(new Menu(
-                R.drawable.esteh,
-                "Es Teh Manis",
-                "Teh manis segar dengan es batu yang sempurna untuk menghilangkan dahaga. Rasa manis pas dan tidak berlebihan, cocok untuk menemani santap.",
-                "Rp 5.000",
-                "drink"
-        ));
+        menuList.add(new Menu(R.drawable.esteh, "Es Teh Manis",
+                "Teh manis segar.", "Rp 5.000", "drink"));
 
-        menuList.add(new Menu(
-                R.drawable.jusalpukat,
-                "Jus Alpukat",
-                "Jus alpukat segar tanpa bahan pengawet, dibuat dari alpukat pilihan yang matang sempurna. Tekstur creamy dan rasa manis alami yang menyegarkan.",
-                "Rp 15.000",
-                "drink"
-        ));
+        menuList.add(new Menu(R.drawable.jusalpukat, "Jus Alpukat",
+                "Creamy dan manis alami.", "Rp 15.000", "drink"));
     }
 
     private void showAllMenu() {
@@ -135,7 +93,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // Dipanggil dari atribut onClick di XML (btnSpecial)
+    // Tombol special
     public void showSpecialMenu(View v) {
         menuContainer.removeAllViews();
         for (Menu menu : menuList) {
@@ -160,23 +118,18 @@ public class MainActivity extends AppCompatActivity {
         TextView textView = new TextView(this);
         textView.setText(menu.getName());
         textView.setTextSize(16f);
-        textView.setTextColor(getResources().getColor(android.R.color.black));
         textView.setPadding(8, 8, 8, 8);
 
         itemLayout.addView(imageView);
         itemLayout.addView(textView);
 
-        // Tambahan OnClickListener untuk Intent ke DetailMenuActivity
-        itemLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, DetailMenuActivity.class);
-                intent.putExtra("MENU_NAME", menu.getName());
-                intent.putExtra("MENU_IMAGE", menu.getImage());
-                intent.putExtra("MENU_DESCRIPTION", menu.getDescription());
-                intent.putExtra("MENU_PRICE", menu.getPrice());
-                startActivity(intent);
-            }
+        itemLayout.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, DetailMenuActivity.class);
+            intent.putExtra("MENU_NAME", menu.getName());
+            intent.putExtra("MENU_IMAGE", menu.getImage());
+            intent.putExtra("MENU_DESCRIPTION", menu.getDescription());
+            intent.putExtra("MENU_PRICE", menu.getPrice());
+            startActivity(intent);
         });
 
         menuContainer.addView(itemLayout);
